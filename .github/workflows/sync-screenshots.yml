@@ -40,7 +40,7 @@ jobs:
         id: diff
         run: |
           set -euo pipefail
-          ALLOWLIST=(dashboard.png live-view.png poi-tracking.png gate-log.png devices.png settings.png)
+          ALLOWLIST=(dashboard.png live-view.png poi-tracking.png settings.png)
           changed=()
           missing=()
           for f in "${ALLOWLIST[@]}"; do
