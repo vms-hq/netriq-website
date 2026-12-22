@@ -33,9 +33,6 @@ DST="${ROOT}/assets/img"
 # PII-safe allowlist (verified 2026-05-15; re-audit yearly):
 #   alerts.png      — alerts list, text-only
 #   dashboard.png   — chart of detections by class, no faces / no plates
-#   devices.png     — camera list with credentials masked as ****
-#   gate-log.png    — vehicle thumbnails, plates show "not detected"
-#   groups.png      — group config, no people
 #   live-view.png   — loading-state grid, no live frames
 #   login.png       — login screen, no people
 #   poi-tracking.png — empty state ("No objects of interest registered")
@@ -43,7 +40,7 @@ DST="${ROOT}/assets/img"
 #   settings.png    — config UI, no data
 #   vehicle-registry.png — plates only, no faces
 ALLOWLIST=(
-  alerts.png dashboard.png devices.png gate-log.png groups.png
+  alerts.png dashboard.png
   live-view.png login.png poi-tracking.png recordings.png settings.png
   vehicle-registry.png
 )
