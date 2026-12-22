@@ -19,8 +19,24 @@
 - [Why NetrIQ](https://netriq.ai/why-netriq.html): The case for an open, AI-first VMS vs. single-vendor/proprietary/cloud-only alternatives, the pricing model, and an FAQ.
 - [Contact](https://netriq.ai/contact.html): Request a 30-minute live walkthrough or a quote sized to your camera count and edition.
 
+## Guides by question
+
+- [AI for existing CCTV](https://netriq.ai/ai-for-existing-cctv.html): How to add AI detection, number-plate reading and search to the Hikvision, Dahua, CP Plus, Sparsh and ONVIF cameras you already own, without replacing them.
+- [HSRP number-plate recognition](https://netriq.ai/hsrp-number-plate-recognition.html): ANPR software for Indian HSRP number plates on the gate cameras you already have. How it reads plates, camera placement advice, and what the gate log records.
+- [Remote CCTV without a public IP](https://netriq.ai/remote-cctv-without-public-ip.html): Why port forwarding fails on many Indian broadband and 4G connections, the four ways to view CCTV remotely, and how NetrIQ does it without a public IP.
+- [On-premise VMS](https://netriq.ai/on-premise-vms.html): Run video management and AI detection on your own server, with footage that stays on site. How on-premise, hybrid and cloud CCTV software compare.
+
+## Guides by type of site
+
+- [Gated communities](https://netriq.ai/gated-community-cctv.html): One view across every tower and gate, automatic number-plate logs, and alerts for unmanned gates and after-hours entry, on your society's existing cameras.
+- [Hospitals](https://netriq.ai/hospital-cctv.html): Bring every hospital building and NVR into one role-based view, get alerts on restricted zones, and keep footage on your own server. Works with existing cameras.
+- [Schools and campuses](https://netriq.ai/school-cctv.html): Watch gates, corridors and play areas from one view, log school buses by number plate, and get after-hours alerts, using your campus's existing CCTV cameras.
+- [Retail and jewellery](https://netriq.ai/retail-cctv.html): See every store from one console, get after-hours and watchlist alerts, and use existing cameras for counting, occupancy and heatmaps. For retail chains and jewellers.
+- [Offices and tech parks](https://netriq.ai/office-cctv.html): Detect tailgating, watch server rooms after hours and find footage quickly across tenant floors, using existing office cameras and leaving the badge system alone.
+
 ## Key facts
 
+- NetrIQ is not related to NetIQ, the identity-management software from OpenText.
 - Vendor-agnostic and software-only — NetrIQ does not sell cameras; existing hardware stays in place.
 - HSRP (Indian high-security registration plate) recognition with multi-frame consensus OCR, tuned for low light and mixed-vintage cameras.
 - Remote sites need no public IP; the Site Agent bridges over a cloud relay.

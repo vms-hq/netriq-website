@@ -136,8 +136,17 @@
     vtabs.forEach(function (t, i) {
       t.addEventListener('click', function () { vstop(); vgo(i); }); // explicit click pauses the loop
     });
-    vgo(0);
-    vstart();
+    // /verticals.html#fleet opens the Fleet tab and stays on it
+    function vfromHash() {
+      var h = location.hash.slice(1);
+      if (!h) return false;
+      for (var i = 0; i < vtabs.length; i++) {
+        if (vtabs[i].dataset.vert === h) { vstop(); vgo(i); vtabs[i].scrollIntoView({ block: 'center' }); return true; }
+      }
+      return false;
+    }
+    window.addEventListener('hashchange', vfromHash);
+    if (!vfromHash()) { vgo(0); vstart(); }
   }
 
   // Contact form posts to the backend at form.action (formsubmit.co AJAX

@@ -64,8 +64,355 @@ The market splits into expensive enterprise stacks, cheap proprietary hardware, 
 - **How is NetrIQ priced?** By camera tier (pay for the analytics you turn on per camera), not by count alone. Contact for a quote.
 - **VMS vs. Suite?** VMS is the video-management foundation; Suite adds the full AI surface (visual search, PoI Re-ID, tailgating, PTZ-360, zone rules, LPR, gate log, multi-channel alerts, forensic export with chain-of-custody). Verticals are presets on top of either.
 
+## Add AI to the CCTV cameras you already own
+
+Page: https://netriq.ai/ai-for-existing-cctv.html
+
+You don't need new cameras to get AI on your CCTV. NetrIQ is software that connects to the video stream your cameras already produce, runs detection on it, and gives you alerts, number-plate logs and searchable footage. If a camera speaks RTSP or ONVIF, NetrIQ can read it.
+
+### Which cameras work with NetrIQ?
+
+Most IP cameras can publish a standard stream. This is how each type connects.
+
+- **Hikvision, Dahua, CP Plus, Sparsh**: Native support. Auto-discovery finds them on the network and adds them in bulk.
+- **Any other ONVIF camera**: Connects over the ONVIF standard, whatever the brand.
+- **RTSP only**: Connects with the camera's stream address, even where ONVIF is missing or switched off.
+- **Frigate NVR**: Existing Frigate recorders are ingested as they are.
+- **Wi-Fi and 4G SIM cameras**: Supported, including SIM cameras that push video over RTMP.
+- **Analogue cameras on a DVR**: These depend on the DVR. If it publishes each channel over RTSP or ONVIF, NetrIQ can read those channels. Send us the model and we'll check it.
+
+### What does it take to add AI to a site?
+
+No camera comes off the wall. The work happens on the network and in the console.
+
+1. **Install the Site Agent**: A single program on a Linux server, a Raspberry Pi 4 or 5, or an x86 mini-PC on the same network as the cameras.
+2. **Activate the site**: An admin creates a token, the installer enters it, and the site comes online by itself.
+3. **Find the cameras**: Auto-discovery scans the network, reads each camera's codec and registers cameras in bulk.
+4. **Choose what each camera does**: A gate camera reads plates. A corridor camera watches for people after hours. A storeroom camera only records.
+5. **Set who hears about it**: Alerts go to the console, email or WhatsApp, routed to the right people.
+
+### What changes once the AI is running?
+
+- **Alerts you can act on** (Live): Zone rules cover intrusion, occupancy, tailgating and unmanned gates. Duplicate alerts are filtered out.
+- **Search instead of scrubbing** (After an event): Type a plain-English description and get matching clips, or run detection over old footage for a time range you pick.
+- **A record of the gate** (Every day): Number plates are read into a gate log and vehicle registry that you can search and export.
+
+### When should you replace a camera instead?
+
+Software can't recover detail that the camera never captured. Expect to move, refocus or replace a camera when the image is blurred or badly backlit, when faces or plates cover only a few pixels, or when the camera points at the wrong place.
+
+It's usually a handful of cameras, most often at the gate. We'd rather tell you which ones during the walkthrough than after you've bought anything.
+
+### Questions
+
+- **Can I mix Hikvision, Dahua and CP Plus cameras in one system?** Yes. All three are supported natively and appear in the same live view, recordings, alerts and search, alongside Sparsh and any other ONVIF or RTSP camera.
+- **Do I need cameras with built-in AI?** No. Detection runs in NetrIQ on the video stream, so ordinary IP cameras get the same analytics as newer ones.
+- **Will I lose my existing NVR or recordings?** No. NetrIQ reads the camera streams and doesn't need your recorder removed. You can keep the NVR running beside it.
+- **Do I have to turn AI on for every camera?** No. You choose the analytics per camera and pay by camera tier, so a storeroom camera doesn't cost the same as a gate camera.
+
+## Number-plate recognition for Indian HSRP plates
+
+Page: https://netriq.ai/hsrp-number-plate-recognition.html
+
+NetrIQ reads Indian high-security registration plates (HSRP) from an ordinary gate camera and writes each vehicle to a searchable gate log. It compares several frames of the same vehicle before settling on a number, so one blurred frame doesn't become a wrong entry.
+
+### Why are Indian plates hard to read?
+
+Number-plate software built for one country's plates often struggles here, for reasons you can see at any gate.
+
+- **Two layouts**: Cars usually carry one line of text. Two-wheelers and many commercial vehicles carry two.
+- **Several colours**: Black on white for private vehicles, black on yellow for commercial, white on green for private electric vehicles, and more.
+- **Extra marks**: HSRP plates add a hologram, an IND mark and a laser-etched serial number that software mustn't read as part of the registration.
+- **Old and new together**: HSRP is fitted to new vehicles from 2019, so older painted plates still arrive at the same gate.
+- **Real conditions**: Headlights at night, dust, rain, and a camera that was mounted to watch the guard rather than the plate.
+
+### How does NetrIQ read a plate?
+
+1. **Find the vehicle and its plate**: Detection runs on the live stream from the gate camera.
+2. **Read it more than once**: The text is read from several frames as the vehicle moves through.
+3. **Agree on one number**: The reads are compared, and the consensus becomes the entry.
+4. **Write the gate log**: Plate, time, camera and image are saved, and the vehicle is matched against your registry.
+
+### How should you place an ANPR camera?
+
+These are general rules of thumb for any number-plate system. Camera maker Axis publishes similar figures in its licence-plate capture guide.
+
+- **Plate size in the picture**: Aim for 100 to 150 pixels across the plate. Zoom matters more than megapixels.
+- **Angle**: Keep the total angle between the camera and the vehicle's direction of travel under 30 degrees.
+- **Shutter speed**: Around 1/500 of a second for moving vehicles. The usual 1/30 blurs the plate.
+- **Night**: Put the infrared light close to the camera, because plates reflect light straight back to its source.
+- **Height**: Mount the camera above headlight level to cut glare.
+
+### What do you do with the plates?
+
+- **Replace the paper register** (Gate): Every entry and exit is recorded with a time and a picture.
+- **Keep a vehicle registry** (Residents and staff): Known vehicles are listed, so an unknown one stands out.
+- **Search part of a plate** (After an incident): A witness who remembers four digits is enough to start.
+
+### Questions
+
+- **Can I use my existing gate camera for ANPR?** Often, yes. If the plate is sharp and at least about 100 pixels wide in the picture, software can usually read it. If it isn't, the fix is normally a change of zoom, angle or shutter speed before a new camera.
+- **Does it read older, non-HSRP plates?** NetrIQ is tuned for HSRP plates and tested on mixed, real-world gates. Hand-painted or damaged plates are harder for any system, so ask to see it on your own footage.
+- **Is ANPR the same as LPR?** Yes. ANPR (automatic number-plate recognition) and LPR (licence-plate recognition) are two names for the same thing. ANPR is the more common name in India.
+- **Can I export the gate log?** Yes. Entries and exits are searchable and can be exported.
+
+## View CCTV remotely without a public IP address
+
+Page: https://netriq.ai/remote-cctv-without-public-ip.html
+
+You can watch CCTV from anywhere without a public or static IP address if something at the site makes the connection outwards. NetrIQ's Site Agent does this: it sits beside the cameras and connects out to a relay, so there's no port to open on the router and no VPN to maintain.
+
+### Why does port forwarding stop working?
+
+Port forwarding needs your router to have its own public address. Many mobile and broadband connections in India no longer give you one. The provider shares a single public address among many customers, an arrangement called carrier-grade NAT, or CGNAT. A request from outside then never reaches your router, however carefully you set it up.
+
+Where port forwarding does work, it leaves a camera or recorder reachable by anyone on the internet, and those devices often miss security updates. That's a good reason to avoid it even when you have a public address.
+
+### What are the options?
+
+Each of these works for someone. The right one depends on how many sites and brands you have.
+
+- **Static IP and port forwarding**: Simple for one site. You pay the provider for the address, and the device is exposed to the internet.
+- **The camera maker's own app**: Easy, and needs no public IP. It covers that maker's devices only, so mixed sites end up with several apps.
+- **A VPN to each site**: Secure, and works with anything. Someone has to set it up and maintain it at every location.
+- **An outbound relay**: Software at the site connects out, and you view through the relay. One setup covers all brands and all sites. This is how NetrIQ works.
+
+### How does NetrIQ connect a remote site?
+
+1. **Put the Site Agent on the local network**: It runs on a Linux server, a Raspberry Pi 4 or 5, or an x86 mini-PC.
+2. **It connects outwards**: The router treats it like any other outgoing connection, so nothing needs opening.
+3. **You open the console**: Live view, recordings and alerts for every site are in one place.
+
+### What if the link is slow or drops?
+
+- **Keep it on site** (Recording): In a hybrid setup the footage stays local, so a dropped link doesn't mean lost recording.
+- **Falls back by itself** (Video): H.265 and H.264 are both handled. If a camera's stream drops, NetrIQ falls back to snapshots.
+- **Send less** (Uplink): Detections, alerts and remote view use the internet. The full recording doesn't have to.
+
+### Questions
+
+- **Can I view cameras on a 4G SIM connection?** Yes. 4G SIM cameras are supported, and a site whose only internet is 4G can connect through the Site Agent.
+- **Do I need a static IP from my internet provider?** No. The Site Agent connects outwards to a relay, so the site's own address doesn't matter and can change.
+- **Is a relay safer than port forwarding?** It removes one large risk: your cameras aren't directly reachable from the internet. You still need strong passwords and sensible user roles.
+- **Can I see several sites at once?** Yes. One console covers all your sites, and roles decide who can see which one.
+
+## An on-premise VMS with AI, on your own server
+
+Page: https://netriq.ai/on-premise-vms.html
+
+NetrIQ can run entirely on a server you own. Live view, recording, AI detection, number-plate reading and search all work inside your network, and the footage never has to leave the building. It can also run air-gapped, with no internet connection at all.
+
+### On-premise, hybrid or cloud: which one fits?
+
+All three run the same software. What changes is where the footage lives and who looks after the server.
+
+- **On-premise**: Everything runs on your server. Best when footage must not leave the site, or the internet link is poor.
+- **Air-gapped**: On-premise with no internet connection. Best for restricted sites. Updates are carried in by hand.
+- **Hybrid**: Recording stays local, while detections, alerts and remote view use the cloud. This is the default for most sites.
+- **Cloud-managed**: We host the console, and the Site Agent connects your cameras. Best for many small sites with no server room.
+
+### What works without the internet?
+
+Live view, recording, detection, number-plate reading, the gate log and forensic search run on the server itself, so they don't depend on a connection.
+
+WhatsApp and email do need a way out. On a fully isolated network, alerts stay in the console, where the control room sees them.
+
+### Who asks for on-premise?
+
+- **Footage can't leave the site** (Policy): Hospitals, regulated offices and campuses often have a rule about where video is stored.
+- **The uplink can't carry it** (Bandwidth): Dozens of cameras recording around the clock are far too much for a typical upload speed.
+- **IT wants to own it** (Control): Your team decides on storage, retention, access and when to update.
+
+### What should you ask any on-premise vendor?
+
+Useful questions whoever you buy from.
+
+- **Does the AI run locally too?**: Some products record on site and still send video to the cloud for analysis.
+- **What happens if the licence server is unreachable?**: Ask what stops working, and after how long.
+- **How do updates arrive?**: On an isolated network, someone has to carry them in and check them.
+- **Who can see which camera?**: Look for roles, separation between sites, and a log of what users did.
+- **Can footage be exported as evidence?**: NetrIQ exports hashed clips with a signed manifest, so you can show that a clip hasn't been changed.
+
+### Questions
+
+- **Can NetrIQ run with no internet connection?** Yes. The full stack can be deployed on your own server and run air-gapped. Alerts then stay inside the console, because WhatsApp and email need an outbound connection.
+- **Do I get fewer AI features on-premise?** The same engine and camera support are used in every deployment. Which features you have depends on your edition, NetrIQ VMS or NetrIQ Suite.
+- **What size of server do I need?** It depends on the number of cameras, the retention period and how many cameras run AI. Tell us those three numbers and we'll size it with you.
+- **Can I start on-premise and add remote access later?** Yes. Hybrid keeps recording local and adds remote view and alerts through the cloud.
+
+## CCTV software for gated communities and housing societies
+
+Page: https://netriq.ai/gated-community-cctv.html
+
+NetrIQ brings the cameras from every tower, gate and basement into one view and watches them for you. It logs vehicles by number plate, raises an alert when a gate is left unmanned, and finds footage in minutes. It uses the cameras your society already has.
+
+### Why do society cameras rarely help?
+
+Many societies have cameras from two or three contractors, added as each block was finished, and each tower has its own DVR. The guard room has a wall of small pictures that nobody can watch for a whole shift.
+
+So the footage is only opened after something has happened, and then someone has to work out which recorder to check. The cameras are fine. What's missing is anything watching them.
+
+### What does NetrIQ do at a housing society?
+
+- **Main gate**: Reads number plates and writes each entry and exit to the gate log.
+- **Guard post**: Raises an alert when the gate is unmanned.
+- **Perimeter and basement**: Alerts on people in a marked zone after the hours you set.
+- **Lobbies and lifts**: Records with detections marked, so you can jump to the moment.
+- **Any camera, afterwards**: Search by description, such as “person in a red shirt near the clubhouse”.
+
+### How can a committee start small?
+
+A trial at one gate answers most questions before a general body meeting.
+
+1. **Count what you have**: Note the number of cameras, the brands and where each recorder sits.
+2. **Pick one gate**: Vehicle logging at the main gate is the easiest result to judge.
+3. **Agree on access**: Decide who can view and export footage, and how long it's kept.
+4. **Extend by need**: Add the perimeter and other gates later, without reinstalling.
+
+### Questions
+
+- **Does this replace a visitor-management app?** No. Visitor apps handle approvals from residents. NetrIQ works from the cameras: which vehicles came and went, whether the gate was staffed, and what the footage shows.
+- **Our towers have different camera brands. Is that a problem?** No. Hikvision, Dahua, CP Plus and Sparsh are supported natively, and other cameras connect over ONVIF or RTSP.
+- **Who can see the footage?** You decide. Roles control which cameras and sites each person can open, and user actions are logged.
+- **How is it priced for a society?** By camera tier. You pay for number-plate reading at the gates and for simpler recording elsewhere, not one flat price for every camera.
+
+## CCTV software for hospitals
+
+Page: https://netriq.ai/hospital-cctv.html
+
+NetrIQ joins the separate recorders in each hospital block into one view, with access set by role. It raises an alert when someone enters a restricted zone, and it can run on the hospital's own server so that footage stays on site.
+
+### Where does it help in a hospital?
+
+- **ICU, NICU and operating theatres**: A zone rule alerts the right people when someone enters outside the rules you set.
+- **Ambulance bay**: Vehicle detection and number-plate reading show what's arriving and what's blocking the way.
+- **Reception and waiting areas**: Occupancy rules show when an area is filling up.
+- **Pharmacy and stores**: After-hours intrusion alerts, with the clip attached to the event.
+- **A missing patient or visitor**: Mark the person once and follow them across cameras, instead of opening one recorder at a time.
+
+### How do you keep patient areas private?
+
+Cameras in a hospital need limits as well as coverage. These controls are in the product; the policy is yours.
+
+- **Roles for each team** (Access): Security, facilities and administration each see only the cameras they need.
+- **Footage on your server** (Storage): On-premise deployment keeps recording and AI inside the hospital network.
+- **A log of user actions** (Accountability): You can check what users did in the system.
+
+### What about footage for an investigation?
+
+Detections are marked on the recording, so staff can go to the moment rather than watch hours of video. When a clip has to leave the hospital, it can be exported with a hash and a signed manifest that show it hasn't been changed.
+
+### Questions
+
+- **Can each department see only its own cameras?** Yes. Access is set by role and group, and it's enforced on the server rather than only hidden on the screen.
+- **Can it run without sending video to the cloud?** Yes. The full product can run on your own server, and it can be air-gapped.
+- **Do we have to replace the NVR in each block?** No. NetrIQ connects to the cameras over the network and shows every block in one console.
+- **Is NetrIQ a medical device?** No. It's security and operations software. It doesn't monitor patients' health.
+
+## CCTV software for schools and campuses
+
+Page: https://netriq.ai/school-cctv.html
+
+NetrIQ watches a campus's existing cameras, from the main gate to the back lane. It logs buses and visitor vehicles by number plate, alerts staff to people on site after hours, and lets a small security team look into an incident across every camera at once.
+
+### A school day, seen from the cameras
+
+- **Morning arrival**: The gate camera records each bus and car by number plate as it comes in.
+- **During lessons**: Zone rules cover places that should be empty, such as a terrace or a plant room.
+- **Going home**: The gate log shows which buses have left and when.
+- **Evening and weekends**: A person on the grounds after hours raises an alert, not just a recording.
+- **When a parent asks**: Staff search by time, place or description and find the clip while the parent is still there.
+
+### What should a school decide first?
+
+Cameras around children deserve clear rules, whichever system you use.
+
+- **Which areas are covered** (Where): Gates, corridors and grounds, and never washrooms or changing rooms.
+- **Who can watch and export** (Who): Limit it to named staff. NetrIQ sets access by role and logs user actions.
+- **How long footage is kept** (How long): Retention is configurable, so it can match your policy.
+
+### Does it work across a large campus?
+
+Yes. Buildings on separate networks can each have their own Site Agent and still appear in one console, and no public IP address is needed for any of them. Colleges with several campuses use the same setup for each site.
+
+### Questions
+
+- **Can it tell us when each bus arrived?** Yes. Number-plate reading at the gate records each arrival and departure with a time and a picture.
+- **Will parents get access to live video?** Not unless you give it to them. Access is by role, and most schools limit it to named staff.
+- **Our security team is two people. Is this too much for them?** It's meant for small teams. Alerts come to them on the console, email or WhatsApp, so nobody has to watch a wall of screens.
+- **Can we use our current cameras?** Usually, yes. NetrIQ connects to Hikvision, Dahua, CP Plus, Sparsh and any ONVIF or RTSP camera.
+
+## CCTV software for retail stores and jewellers
+
+Page: https://netriq.ai/retail-cctv.html
+
+NetrIQ puts every outlet's cameras in one console, so head office doesn't have to phone a store to see what happened. It alerts you to after-hours movement and to people you've marked, and it uses the same cameras for counting, occupancy and heatmaps.
+
+### One camera system, three jobs
+
+- **Protect the store** (Night): Movement inside after closing raises an alert on the console, email or WhatsApp.
+- **Understand the floor** (Day): Counting, occupancy and heatmaps show busy hours and which areas draw people.
+- **Find the moment** (Afterwards): Search by description, or run detection over yesterday's recording for one counter.
+
+### What matters most to a jeweller?
+
+- **Counter cameras**: Recordings with detections marked, so a dispute about a tray is settled from the right minute.
+- **Strongroom and back office**: A zone rule that alerts whenever someone enters outside set hours.
+- **Entrance**: People you've marked are matched across cameras by person re-identification.
+- **Evidence**: Clips exported with a hash and a signed manifest, for the police or an insurer.
+
+### How does a chain roll it out?
+
+1. **Connect one store**: Install the Site Agent on a mini-PC in the back office. The store's internet connection needs no changes.
+2. **Settle the alerts**: Adjust zones and hours until staff trust what they receive.
+3. **Repeat for each outlet**: Each store activates with its own token and appears in the same console.
+4. **Set roles**: Store managers see their own store, and head office sees them all.
+
+### Questions
+
+- **Can head office see all stores without a static IP at each one?** Yes. The Site Agent at each store connects outwards through a relay, so no store needs a public or static IP address.
+- **Do I need special cameras for people counting?** No. Counting runs on the video from your existing cameras. The camera's position matters most, and a clear view of the entrance works best.
+- **Can different stores use different camera brands?** Yes. Brands can differ between stores and within one store.
+- **Do I pay for analytics on every camera?** No. Pricing is by camera tier, so you turn on analytics only where they're useful.
+
+## CCTV software for offices and tech parks
+
+Page: https://netriq.ai/office-cctv.html
+
+A badge system records the card that opened the door, not the second person who walked through with it. NetrIQ uses your existing cameras to spot tailgating, watch server rooms after hours and find footage across floors, without any change to your access-control system.
+
+### How does tailgating detection work?
+
+A camera facing the door sees how many people pass through. When people follow one another in a way your rule doesn't allow, NetrIQ raises an alert with the clip attached.
+
+It works from the video alone, so it needs no link to the badge system. That also means it can't tell you whose card was used. Your security team compares the clip with the badge log when it matters.
+
+### Where is it used in an office?
+
+- **Reception and turnstiles**: Tailgating alerts, and occupancy for the lobby.
+- **Server and hub rooms**: An alert on any entry outside approved hours, with a clip for the record.
+- **Tenant floors**: Each tenant's cameras are visible only to the people you allow.
+- **Parking**: Number plates logged at entry and exit.
+- **Loading bay and back doors**: Alerts for doors and areas that should be clear after hours.
+
+### What helps at audit time?
+
+NetrIQ doesn't certify you for anything. It does give your team material that auditors ask to see.
+
+- **A history of detections** (Events): Each event has a thumbnail, type, camera, time and a link to the recording.
+- **An audit log** (Users): User actions in the system are logged.
+- **Evidence that holds up** (Clips): Exports carry a hash and a signed manifest for chain of custody.
+
+### Questions
+
+- **Does it connect to our access-control system?** It doesn't need to. Tailgating detection works from the camera's video, so the badge system stays exactly as it is.
+- **Can tenants see only their own floor?** Yes. Roles and groups control which cameras each person can open.
+- **Can footage stay in our building?** Yes. NetrIQ can run on your own server, or keep recording local and use the cloud only for remote view and alerts.
+- **Does it work with cameras from different landlords or fit-outs?** Yes. Cameras of different brands and ages appear in one console, as long as they support ONVIF or RTSP.
+
 ## Organisation & contact
 
+- Not related to NetIQ, the identity-management software from OpenText.
 - Brand: **NetrIQ** · Legal entity: **Nysha Technologies** · Market: India.
 - Phone: **+91 94825 14646** · Email: **leads@netriq.ai**
 - Get a 30-minute live walkthrough on a real deployment (not slides) or a quote sized to your camera count and edition: https://netriq.ai/contact.html
@@ -76,4 +423,13 @@ The market splits into expensive enterprise stacks, cheap proprietary hardware, 
 - https://netriq.ai/platform.html — Platform
 - https://netriq.ai/verticals.html — Verticals
 - https://netriq.ai/why-netriq.html — Why NetrIQ (+ FAQ)
+- https://netriq.ai/ai-for-existing-cctv.html — AI for existing CCTV
+- https://netriq.ai/hsrp-number-plate-recognition.html — HSRP number-plate recognition
+- https://netriq.ai/remote-cctv-without-public-ip.html — Remote CCTV without a public IP
+- https://netriq.ai/on-premise-vms.html — On-premise VMS
+- https://netriq.ai/gated-community-cctv.html — Gated communities
+- https://netriq.ai/hospital-cctv.html — Hospitals
+- https://netriq.ai/school-cctv.html — Schools and campuses
+- https://netriq.ai/retail-cctv.html — Retail and jewellery
+- https://netriq.ai/office-cctv.html — Offices and tech parks
 - https://netriq.ai/contact.html — Contact

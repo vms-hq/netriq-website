@@ -11,6 +11,8 @@ Hand-written static HTML / CSS / vanilla JS. No build step, no framework.
 - `/verticals.html` — vertical fit (gated communities, hospitals, schools, retail, hospitality, malls, fleet, IT offices, SMB)
 - `/why-netriq.html` — differentiation, tier model, get-a-quote
 - `/contact.html` — contact form (formsubmit.co with mailto fallback)
+- `/ai-for-existing-cctv.html`, `/hsrp-number-plate-recognition.html`, `/remote-cctv-without-public-ip.html`, `/on-premise-vms.html` — one page per buyer question
+- `/gated-community-cctv.html`, `/hospital-cctv.html`, `/school-cctv.html`, `/retail-cctv.html`, `/office-cctv.html` — one page per type of site
 - `/404.html` — friendly fallback
 
 ## Local preview
@@ -50,6 +52,10 @@ Every indexable page carries canonical, Open Graph, Twitter-card and `robots` me
 python3 scripts/seo_check.py --root .            # validate the files in this repo
 python3 scripts/seo_check.py --url https://netriq.ai --psi   # validate the live site + PageSpeed
 ```
+
+When you add a page, add it to `sitemap.xml`, `llms.txt`, the footer on every page and `PAGES` in `scripts/seo_check.py`. The check fails on broken links or anchors, a page nothing links to, a missing or second `<h1>`, and titles that would be cut off in results.
+
+After a change is live, run `python3 scripts/indexnow.py` to tell Bing. Google needs the sitemap in Search Console.
 
 Full analysis, the live portals we measure against (Search Console, Bing, Rich Results, PageSpeed, OG debuggers, AI answer engines) and target thresholds: `docs/seo-llm-visibility-analysis-2026-05-31.md`.
 
