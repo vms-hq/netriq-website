@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Platform — NetrIQ</title>
-<meta name="description" content="What NetrIQ does today: live view, recording, AI detection, plate recognition, person-of-interest tracking, forensic scan, alerts, and multi-site control." />
+<title>AI VMS Platform: Live View, ANPR, Alerts, Search | NetrIQ</title>
+<meta name="description" content="What NetrIQ does today: live view, recording, AI detection, number-plate recognition, person tracking, forensic search, alerts and multi-site control on existing CCTV." />
 <link rel="canonical" href="https://netriq.ai/platform.html" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <meta name="theme-color" content="#0B0E10" />
@@ -14,33 +14,35 @@
 <meta property="og:site_name" content="NetrIQ" />
 <meta property="og:locale" content="en_IN" />
 <meta property="og:url" content="https://netriq.ai/platform.html" />
-<meta property="og:title" content="Platform — NetrIQ" />
-<meta property="og:description" content="Live view, recording, AI detection, plate recognition, person-of-interest tracking, forensic scan, alerts, and multi-site control." />
+<meta property="og:title" content="AI VMS Platform: Live View, ANPR, Alerts, Search | NetrIQ" />
+<meta property="og:description" content="What NetrIQ does today: live view, recording, AI detection, number-plate recognition, person tracking, forensic search, alerts and multi-site control on existing CCTV." />
 <meta property="og:image" content="https://netriq.ai/assets/og/netriq-platform.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="NetrIQ unified live view — every camera in one wall" />
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Platform — NetrIQ" />
-<meta name="twitter:description" content="Live view, recording, AI detection, LPR, person tracking, forensic scan, alerts, multi-site control." />
+<meta name="twitter:title" content="AI VMS Platform: Live View, ANPR, Alerts, Search | NetrIQ" />
+<meta name="twitter:description" content="What NetrIQ does today: live view, recording, AI detection, number-plate recognition, person tracking, forensic search, alerts and multi-site control on existing CCTV." />
 <meta name="twitter:image" content="https://netriq.ai/assets/og/netriq-platform.png" />
 <link rel="icon" href="/assets/logos/netriq-favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" /></noscript>
-<link rel="stylesheet" href="/assets/css/site.css" />
+<link rel="stylesheet" href="/assets/css/site.css?v=5" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "SoftwareApplication",
+      "@id": "https://netriq.ai/#software",
       "name": "NetrIQ",
       "applicationCategory": "SecurityApplication",
       "applicationSubCategory": "Video Management System (VMS)",
       "operatingSystem": "Web, Linux",
+      "softwareHelp": "https://netriq.ai/why-netriq.html#faq",
       "url": "https://netriq.ai/platform.html",
       "image": "https://netriq.ai/assets/og/netriq-platform.png",
       "publisher": { "@id": "https://netriq.ai/#organization" },
@@ -190,7 +192,7 @@
       <span class="cr-shead__code">FEATURED SCREENS</span>
       <div class="cr-shead__title">
         <h2>The product, from console to alert.</h2>
-        <p>The surfaces you&rsquo;ll touch in a real deployment &mdash; dashboard, live view, gate log, analytics, device list. Faces are redacted in every screenshot.</p>
+        <p>The surfaces you&rsquo;ll touch in a real deployment &mdash; dashboard, live view, events, analytics, alerts, recordings. Faces are redacted in every screenshot.</p>
       </div>
     </div>
 
@@ -212,10 +214,6 @@
         <figcaption><strong>Analytics</strong> &middot; class breakdown, hourly activity, and object-track sightings groups. Person thumbnails redacted for the website.</figcaption>
       </figure>
       <figure class="screen-card">
-        <picture><source type="image/webp" srcset="/assets/img/gate-log.webp" /><img alt="Gate log auto-populated by license plate recognition" src="/assets/img/gate-log.png" loading="lazy" decoding="async" /></picture>
-        <figcaption><strong>Gate log</strong> &middot; auto-populated by LPR. Plate, time, camera, image &mdash; searchable by plate fragment.</figcaption>
-      </figure>
-      <figure class="screen-card">
         <picture><source type="image/webp" srcset="/assets/img/poi-tracking.webp" /><img alt="Persons of Interest tracking panel" src="/assets/img/poi-tracking.png" loading="lazy" decoding="async" /></picture>
         <figcaption><strong>Persons of Interest</strong> &middot; mark once, track everywhere. Cross-camera re-identification with class-aware matching.</figcaption>
       </figure>
@@ -228,14 +226,6 @@
         <figcaption><strong>Recordings</strong> &middot; segment-based archive with detection markers overlaid on the timeline. Scrub to context, not just to the clip.</figcaption>
       </figure>
       <figure class="screen-card">
-        <picture><source type="image/webp" srcset="/assets/img/devices.webp" /><img alt="Device list with online status, codecs, and camera health" src="/assets/img/devices.png" loading="lazy" decoding="async" /></picture>
-        <figcaption><strong>Devices</strong> &middot; every camera with its protocol, codec, online status, and last-seen. Credentials masked. Bulk actions across vendors.</figcaption>
-      </figure>
-      <figure class="screen-card">
-        <picture><source type="image/webp" srcset="/assets/img/groups.webp" /><img alt="Camera groups with per-group toggles" src="/assets/img/groups.png" loading="lazy" decoding="async" /></picture>
-        <figcaption><strong>Groups</strong> &middot; per-group toggles for detection, sharing, layouts. Drives access control and per-site routing.</figcaption>
-      </figure>
-      <figure class="screen-card">
         <picture><source type="image/webp" srcset="/assets/img/settings.webp" /><img alt="System configuration UI" src="/assets/img/settings.png" loading="lazy" decoding="async" /></picture>
         <figcaption><strong>System config</strong> &middot; admin-tunable knobs &mdash; thresholds, retention, AI add-ons, integrations. Live-reload, no restart for hot-path values.</figcaption>
       </figure>
@@ -244,7 +234,7 @@
 </section>
 
 <!-- EDITIONS -->
-<section class="section section--inset">
+<section class="section section--inset" id="editions">
   <div class="container">
     <div class="cr-shead reveal">
       <span class="cr-shead__code">EDITIONS</span>
@@ -337,7 +327,7 @@
 
 <footer class="site-footer">
   <div class="container">
-    <div class="site-footer__grid">
+    <div class="site-footer__grid site-footer__grid--5">
       <div class="site-footer__brand">
         <a href="/" class="brand">
           <img class="brand__icon" src="/assets/logos/netriq-icon-teal.svg" alt="" />
@@ -351,12 +341,26 @@
           <li><a href="/platform.html">Platform</a></li>
           <li><a href="/verticals.html">Verticals</a></li>
           <li><a href="/why-netriq.html">Why NetrIQ</a></li>
+          <li><a href="/contact.html">Contact</a></li>
         </ul>
       </div>
       <div>
-        <h5>Company</h5>
+        <h5>What it does</h5>
         <ul>
-          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/ai-for-existing-cctv.html">AI for existing CCTV</a></li>
+          <li><a href="/hsrp-number-plate-recognition.html">HSRP number-plate recognition</a></li>
+          <li><a href="/remote-cctv-without-public-ip.html">Remote CCTV without a public IP</a></li>
+          <li><a href="/on-premise-vms.html">On-premise VMS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Who it's for</h5>
+        <ul>
+          <li><a href="/gated-community-cctv.html">Gated communities</a></li>
+          <li><a href="/hospital-cctv.html">Hospitals</a></li>
+          <li><a href="/school-cctv.html">Schools and campuses</a></li>
+          <li><a href="/retail-cctv.html">Retail and jewellery</a></li>
+          <li><a href="/office-cctv.html">Offices and tech parks</a></li>
         </ul>
       </div>
       <div>
@@ -377,6 +381,6 @@
 </footer>
 
 <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
-<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/site.js?v=5" defer></script>
 </body>
 </html>

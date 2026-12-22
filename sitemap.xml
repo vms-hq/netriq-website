@@ -1,8 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://netriq.ai/</loc><lastmod>2026-05-31</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://netriq.ai/platform.html</loc><lastmod>2026-05-31</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://netriq.ai/verticals.html</loc><lastmod>2026-05-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://netriq.ai/why-netriq.html</loc><lastmod>2026-05-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://netriq.ai/contact.html</loc><lastmod>2026-05-31</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://netriq.ai/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://netriq.ai/platform.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://netriq.ai/ai-for-existing-cctv.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://netriq.ai/hsrp-number-plate-recognition.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://netriq.ai/remote-cctv-without-public-ip.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://netriq.ai/on-premise-vms.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://netriq.ai/verticals.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://netriq.ai/gated-community-cctv.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://netriq.ai/hospital-cctv.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://netriq.ai/school-cctv.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://netriq.ai/retail-cctv.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://netriq.ai/office-cctv.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://netriq.ai/why-netriq.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://netriq.ai/contact.html</loc><lastmod>2026-12-22</lastmod></url>
 </urlset>
