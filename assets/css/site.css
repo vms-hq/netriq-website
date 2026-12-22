@@ -134,10 +134,13 @@ p { color: var(--text-soft); }
     position: fixed; inset: 64px 0 auto 0; flex-direction: column; align-items: stretch;
     background: var(--bg-1); padding: 8px var(--pad); gap: 0;
     border-bottom: 1px solid var(--border);
-    transform: translateY(-110%);
-    transition: transform 0.25s ease;
+    /* The header's backdrop-filter makes "fixed" relative to the header, so a
+       slide-up alone leaves the menu's last row over the logo and the burger.
+       Hide it fully while closed. */
+    transform: translateY(-110%); visibility: hidden;
+    transition: transform 0.25s ease, visibility 0s linear 0.25s;
   }
-  .nav.is-open { transform: translateY(0); }
+  .nav.is-open { transform: translateY(0); visibility: visible; transition: transform 0.25s ease; }
   .nav a { padding: 14px 0; border-bottom: 1px solid var(--border); }
   .nav a:last-child { border-bottom: 0; }
   .btn-burger { display: block; }
